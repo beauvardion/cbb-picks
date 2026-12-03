@@ -561,6 +561,43 @@
   }
 
   // ---------- TOP 25 ----------
+  // ---------- TRAPEZOID OF EXCELLENCE ----------
+  function viewTrapezoid() {
+    const T = D.top25 || { teams: [] }, Z = T.trap;
+    const teams = T.teams.filter(x => isNum(x.rating) && isNum(x.t));
+    const head = `<div class="head"><div><h1>Trapezoid of Excellence</h1>
+      <p>The model's Top ${T.size || 30} plotted by <b>Rating</b> (adjusted efficiency margin: points per 100 possessions better than an average D-I team) and <b>Tempo</b> (adjusted possessions per 40 minutes), the same ratings as the Top ${T.size || 30} tab, updated every morning. Ryan Hammer's idea: title-calibre teams are both elite and play at a tempo that isn't extreme, so they sit inside a trapezoid. The boundary is recomputed daily from every rated team: the floor is the ${Z ? "97th" : ""} percentile Rating (about the top ${Z ? Z.n_elite : "11"} teams); the bottom corners are the 30th and 75th percentile tempos of those teams; the top corners widen to their slowest and fastest tempos plus 0.75 possessions, so very slow or very fast teams need a higher rating to get in. Ratings come from points per possession in every game, adjusted for opponent and venue &mdash; wins and losses don't count, so a 70-69 win and a 70-71 loss are almost the same game.</p></div></div>`;
+    if (!teams.length || !Z) { app.innerHTML = `${banners()}${head}<div class="empty">The chart appears once enough teams have ratings.</div>`; return; }
+    const W = 800, H = 460, L = 48, R = 20, Tp = 16, B = 40;
+    const xsA = teams.map(x => x.t).concat([Z.tl, Z.tr]), ysA = teams.map(x => x.rating).concat([Z.floor, Z.top]);
+    const x0 = Math.floor(Math.min(...xsA) - 1), x1 = Math.ceil(Math.max(...xsA) + 1);
+    const y0 = Math.floor(Math.min(...ysA) - 1), y1 = Math.ceil(Math.max(...ysA) + 2);
+    const X = v => L + (W - L - R) * (v - x0) / (x1 - x0), Y = v => Tp + (H - Tp - B) * (1 - (v - y0) / (y1 - y0));
+    let grid = "";
+    const ys = Math.max(1, Math.round((y1 - y0) / 6)), xsS = Math.max(1, Math.round((x1 - x0) / 8));
+    for (let v = Math.ceil(y0 / ys) * ys; v <= y1; v += ys) grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" fill="var(--muted)" font-size="12" text-anchor="end">${v > 0 ? "+" : v < 0 ? MINUS : ""}${Math.abs(v)}</text>`;
+    for (let v = Math.ceil(x0 / xsS) * xsS; v <= x1; v += xsS) grid += `<line x1="${X(v)}" x2="${X(v)}" y1="${Tp}" y2="${H - B}" stroke="var(--line)" opacity=".5"/><text x="${X(v)}" y="${H - B + 18}" fill="var(--muted)" font-size="12" text-anchor="middle">${v}</text>`;
+    const poly = [[Z.bl, Z.floor], [Z.br, Z.floor], [Z.tr, Z.top], [Z.tr, y1], [Z.tl, y1], [Z.tl, Z.top]]
+      .map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(" ");
+    const dots = teams.slice().reverse().map(x => `<g><title>#${x.rank} ${esc(x.team)} — Rating ${signed(x.rating)}, Tempo ${x.t.toFixed(1)}${x.trap ? " (inside)" : ""}</title>
+      <circle cx="${X(x.t).toFixed(1)}" cy="${Y(x.rating).toFixed(1)}" r="${x.trap ? 6 : 5}" fill="${x.trap ? "var(--hot)" : "var(--muted)"}" opacity="${x.trap ? 1 : .75}"/>
+      <text x="${(X(x.t) + 8).toFixed(1)}" y="${(Y(x.rating) + 4).toFixed(1)}" font-size="11" fill="${x.trap ? "var(--ink)" : "var(--muted)"}">${x.rank}</text></g>`).join("");
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Top ${T.size || 30} teams by tempo and rating, with the Trapezoid of Excellence">
+      ${grid}<polygon points="${poly}" fill="var(--hot)" opacity=".12" stroke="var(--hot)" stroke-width="1.5"/>
+      ${dots}<text x="${(L + W - R) / 2}" y="${H - 6}" fill="var(--muted)" font-size="12" text-anchor="middle">Tempo (adjusted possessions per 40 min) &rarr;</text>
+      <text x="14" y="${(Tp + H - B) / 2}" fill="var(--muted)" font-size="12" text-anchor="middle" transform="rotate(-90 14 ${(Tp + H - B) / 2})">Rating (AdjEM) &rarr;</text></svg>`;
+    const inside = teams.filter(x => x.trap);
+    const rows = teams.map(x => `<tr><td class="r num"><b>${x.rank}</b></td><td><strong>${esc(x.team)}</strong></td><td>${esc(x.conf || "")}</td>
+      <td class="r num"><b class="hotnum">${signed(x.rating)}</b></td><td class="r num">${x.t.toFixed(1)}</td>
+      <td>${x.trap ? `<b class="pill bet">Inside</b>` : x.rating < Z.floor ? `<span class="muted">below the floor</span>` : `<span class="muted">${x.t < (Z.bl + Z.br) / 2 ? "too slow" : "too fast"} for its rating</span>`}</td></tr>`).join("");
+    app.innerHTML = `${banners()}${head}
+      <div class="stats"><div class="stat"><span>Inside the trapezoid</span><strong>${inside.length}</strong><small>of the Top ${teams.length}</small></div>
+        <div class="stat"><span>Rating floor</span><strong>${signed(Z.floor)}</strong><small>97th percentile of ${T.rated || "all"} teams</small></div>
+        <div class="stat"><span>Tempo at the floor</span><strong>${Z.bl.toFixed(1)}&ndash;${Z.br.toFixed(1)}</strong><small>widening to ${Z.tl.toFixed(1)}&ndash;${Z.tr.toFixed(1)} at the top</small></div></div>
+      <div class="panel chart"><h2>Rating vs tempo &mdash; numbers are Top ${T.size || 30} ranks (hover for the team)</h2>${svg}</div>
+      <div class="panel"><div class="tbl"><table><thead><tr><th class="r">#</th><th>Team</th><th>Conf</th><th class="r">Rating</th><th class="r">Tempo</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+      <p class="foot">Inside the trapezoid isn't a prediction &mdash; it says a team's efficiency-and-tempo profile looks like past contenders'. Early in the season there's no preseason starting point, so ratings (and the boundary) move a lot.</p>`;
+  }
   function viewTop25() {
     const T = D.top25 || { teams: [] };
     const move = x => !isNum(x.prev) ? `<span class="muted">new</span>` : x.prev === x.rank ? `<span class="muted">–</span>`
@@ -806,7 +843,7 @@
 
   // ---------- routing ----------
   const VIEWS = { today: viewToday, slate: viewSlate, history: viewHistory, results: viewResults, performance: viewPerformance, breakdowns: viewBreakdowns,
-    clv: viewClv, accuracy: viewAccuracy, top25: viewTop25 };
+    clv: viewClv, accuracy: viewAccuracy, top25: viewTop25, trapezoid: viewTrapezoid };
   function route() {
     const v = (location.hash || "").slice(1);
     const key = VIEWS[v] ? v : "today";
