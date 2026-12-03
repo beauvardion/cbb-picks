@@ -588,6 +588,20 @@
       fn: r => r.neutral ? "Neutral site" : r.side === "Home" ? "Home" : r.side === "Away" ? "Away" : null },
     { title: "Spread size", only: "Spread", order: ["0–4.5", "5–9.5", "10–14.5", "15–19.5", "20+"],
       fn: r => bucket(isNum(r.line) ? Math.abs(r.line) : null, [[4.75, "0–4.5"], [9.75, "5–9.5"], [14.75, "10–14.5"], [19.75, "15–19.5"], [1e9, "20+"]]) },
+    { title: "Venue + favorite/underdog", only: "Spread",
+      order: ["Home favorite", "Home underdog", "Home pick'em", "Away favorite", "Away underdog", "Away pick'em",
+              "Neutral favorite", "Neutral underdog", "Neutral pick'em"],
+      fn: r => { const v = r.neutral ? "Neutral" : r.side === "Home" ? "Home" : r.side === "Away" ? "Away" : null;
+        if (!v || !isNum(r.line)) return null;
+        return `${v} ${r.line < 0 ? "favorite" : r.line > 0 ? "underdog" : "pick'em"}`; } },
+    { title: "Spread size by side (line of the team bet on)", only: "Spread",
+      order: [`${MINUS}20 or more`, `${MINUS}15 to ${MINUS}19.5`, `${MINUS}10 to ${MINUS}14.5`, `${MINUS}5 to ${MINUS}9.5`, `${MINUS}0.5 to ${MINUS}4.5`,
+              "Pick'em", "+0.5 to +4.5", "+5 to +9.5", "+10 to +14.5", "+15 to +19.5", "+20 or more"],
+      fn: r => { if (!isNum(r.line)) return null;
+        if (r.line === 0) return "Pick'em";
+        const a = Math.abs(r.line), sg = r.line < 0 ? MINUS : "+";
+        const b = a >= 20 ? [20] : a >= 15 ? [15, 19.5] : a >= 10 ? [10, 14.5] : a >= 5 ? [5, 9.5] : [0.5, 4.5];
+        return b.length === 1 ? `${sg}20 or more` : `${sg}${b[0]} to ${sg}${b[1]}`; } },
     { title: "Over or under", only: "Total", order: ["Over", "Under"], fn: r => r.side === "Over" || r.side === "Under" ? r.side : null },
     { title: "Total size", only: "Total", order: ["Under 135", "135–144.5", "145–154.5", "155+"],
       fn: r => bucket(r.line, [[135, "Under 135"], [145, "135–144.5"], [155, "145–154.5"], [1e9, "155+"]]) },
