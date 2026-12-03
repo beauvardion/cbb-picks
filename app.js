@@ -326,40 +326,53 @@
 
   // ---------- PERFORMANCE ----------
   function chart(rows) {
+    // pick by pick: every graded bet is its own step, in tip-off order within each day. The x axis is still the
+    // date - each day gets an equal slice and its bets are spread across that slice - so a 3-3 day that nets 0
+    // shows its ups and downs and ends where it started.
     const g = rows.filter(graded);
     const days = [...new Set(g.map(r => r.date))].sort();
     if (days.length < 2) return `<div class="small">The profit chart appears after two graded days.</div>`;
+    const order = g.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1
+      : (tipMin(a.tip) - tipMin(b.tip)) || String(a.id || "").localeCompare(String(b.id || "")));
+    const dayI = Object.fromEntries(days.map((d, i) => [d, i]));
+    const perDay = {}; order.forEach(r => { perDay[r.date] = (perDay[r.date] || 0) + 1; });
+    const seen = {};
+    const pos = order.map(r => { const k = seen[r.date] = (seen[r.date] || 0) + 1; return dayI[r.date] + k / perDay[r.date]; });
     const series = ["All", "Spread", "Total"].map(m => {
       let run = 0;
-      return { m, pts: days.map(d => { run += g.filter(r => r.date === d && (m === "All" || r.market === m)).reduce((t, r) => t + (r.profit || 0), 0); return run; }) };
+      return { m, pts: [0].concat(order.map(r => { if (m === "All" || r.market === m) run += r.profit || 0; return run; })) };
     });
+    const xs = [0].concat(pos);                       // in "days" from the start of the first day
     const vals = series.flatMap(s => s.pts).concat([0]);
     let lo = Math.min(...vals), hi = Math.max(...vals);
     const span = Math.max(hi - lo, 4); const stepRaw = span / 4;
     const mag = Math.pow(10, Math.floor(Math.log10(stepRaw))); const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= stepRaw);
     lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
     const W = 800, H = 260, L = 44, R = 118, T = 12, B = 28;
-    const x = i => L + (W - L - R) * (days.length === 1 ? 0 : i / (days.length - 1));
+    const x = d => L + (W - L - R) * d / days.length;
     const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
     let grid = "";
     for (let v = lo; v <= hi + 1e-9; v += step) {
       grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${Math.abs(v) < 1e-9 ? 1.5 : 1}"/>
         <text x="${L - 8}" y="${y(v) + 4}" fill="var(--muted)" font-size="12" text-anchor="end">${v > 0 ? "+" : v < 0 ? MINUS : ""}${Math.abs(v)}</text>`;
     }
+    // faint line where each day starts (skipped when there are too many days to read)
+    if (days.length <= 45) for (let i = 1; i < days.length; i++)
+      grid += `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - B}" stroke="var(--line)" stroke-width=".5" opacity=".6"/>`;
     const lab = [0, Math.floor((days.length - 1) / 2), days.length - 1].filter((v, i, a) => a.indexOf(v) === i)
-      .map((i, k, a) => `<text x="${x(i)}" y="${H - 8}" fill="var(--muted)" font-size="12" text-anchor="${k === 0 ? "start" : k === a.length - 1 ? "end" : "middle"}">${dateTxt(days[i], false).slice(4)}</text>`).join("");
+      .map((i, k, a) => `<text x="${x(i + 0.5)}" y="${H - 8}" fill="var(--muted)" font-size="12" text-anchor="${k === 0 ? "start" : k === a.length - 1 ? "end" : "middle"}">${dateTxt(days[i], false).slice(4)}</text>`).join("");
     const colors = { All: "var(--hot)", Spread: "var(--ink)", Total: "var(--muted)" };
-    const path = s => s.pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
-    const all = series[0];
-    const area = `${path(all)}L${x(days.length - 1)},${y(Math.max(lo, Math.min(0, hi)))}L${x(0)},${y(Math.max(lo, Math.min(0, hi)))}Z`;
-    const lines = series.map(s => `<path d="${path(s)}" fill="none" stroke="${colors[s.m]}" stroke-width="${s.m === "All" ? 2.5 : 1.5}" ${s.m === "Total" ? 'stroke-dasharray="5 4"' : ""}/>`).join("");
-    const ends = series.map(s => { const v = s.pts[s.pts.length - 1]; return { s, v }; });
+    const path = s => s.pts.map((v, i) => `${i ? "L" : "M"}${x(xs[i]).toFixed(1)},${y(v).toFixed(1)}`).join("");
+    const all = series[0], xEnd = x(xs[xs.length - 1]);
+    const area = `${path(all)}L${xEnd},${y(Math.max(lo, Math.min(0, hi)))}L${x(0)},${y(Math.max(lo, Math.min(0, hi)))}Z`;
+    const lines = series.map(s => `<path d="${path(s)}" fill="none" stroke="${colors[s.m]}" stroke-width="${s.m === "All" ? 2 : 1.25}" stroke-linejoin="round" ${s.m === "Total" ? 'stroke-dasharray="5 4"' : ""}/>`).join("");
+    const ends = series.map(s => ({ s, v: s.pts[s.pts.length - 1] }));
     // keep end labels from overlapping
     const placed = ends.slice().sort((a, b) => y(a.v) - y(b.v)); let lastY = -99;
     const endLabels = placed.map(e => { let yy = Math.max(y(e.v) + 4, lastY + 14); lastY = yy;
-      return `<circle cx="${x(days.length - 1)}" cy="${y(e.v)}" r="${e.s.m === "All" ? 4 : 3}" fill="${colors[e.s.m]}"/>
-        <text x="${x(days.length - 1) + 8}" y="${yy}" fill="${colors[e.s.m]}" font-size="12">${e.s.m === "All" ? "All" : e.s.m + "s"} ${e.v > 0 ? "+" : e.v < 0 ? MINUS : ""}${Math.abs(e.v).toFixed(1)}</text>`; }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative profit in units by day">
+      return `<circle cx="${xEnd}" cy="${y(e.v)}" r="${e.s.m === "All" ? 4 : 3}" fill="${colors[e.s.m]}"/>
+        <text x="${xEnd + 8}" y="${yy}" fill="${colors[e.s.m]}" font-size="12">${e.s.m === "All" ? "All" : e.s.m + "s"} ${e.v > 0 ? "+" : e.v < 0 ? MINUS : ""}${Math.abs(e.v).toFixed(1)}</text>`; }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative profit in units, bet by bet, over the season">
       ${grid}<path d="${area}" fill="var(--hot)" opacity=".12"/>${lines}${endLabels}${lab}</svg>`;
   }
   function table(title, groups) {
@@ -386,7 +399,7 @@
         <div class="stat"><span>Totals</span><strong class="${cls(summarize(to).prof)}">${profitTxt(summarize(to).prof)}</strong><small>${summarize(to).n} graded</small></div>
         <div class="stat"><span>Graded days</span><strong>${new Set(rows.filter(graded).map(r => r.date)).size}</strong><small>since the first pick</small></div>
       </div>
-      <div class="panel chart"><h2>Profit over time (units)</h2>${chart(rows)}</div>
+      <div class="panel chart"><h2>Profit over time, bet by bet (units)</h2>${chart(rows)}</div>
       <div class="cols">
         ${table("By market", [["Spreads", sp], ["Totals", to]])}
         ${table("By units", [["1 unit", rows.filter(r => r.units === 1)], ["2 units", rows.filter(r => r.units >= 2)]])}
@@ -553,12 +566,12 @@
     const move = x => !isNum(x.prev) ? `<span class="muted">new</span>` : x.prev === x.rank ? `<span class="muted">–</span>`
       : x.prev > x.rank ? `<span class="pos">▲${x.prev - x.rank}</span>` : `<span class="neg">▼${x.rank - x.prev}</span>`;
     const rows = T.teams.map(x => `<tr><td class="r num"><b>${x.rank}</b></td><td><strong>${esc(x.team)}</strong></td><td>${esc(x.conf || "")}</td>
-      <td class="r num">${esc(x.record)}</td><td class="r num"><b class="hotnum">${signed(x.rating)}</b></td><td class="r num">${isNum(x.sos) ? signed(x.sos) : "—"}</td><td class="r num">${move(x)}</td></tr>`).join("");
+      <td class="r num">${esc(x.record)}</td><td class="r num"><b class="hotnum">${signed(x.rating)}</b></td><td class="r num">${isNum(x.o) ? x.o.toFixed(1) : "—"}</td><td class="r num">${isNum(x.d) ? x.d.toFixed(1) : "—"}</td><td class="r num">${isNum(x.t) ? x.t.toFixed(1) : "—"}</td><td class="r num">${isNum(x.sos) ? signed(x.sos) : "—"}</td><td class="r num">${move(x)}</td></tr>`).join("");
     app.innerHTML = `${banners()}
       <div class="head"><div><h1>Model Top ${T.size || 30}</h1>
-        <p>Power ratings from this season's actual results &mdash; not predictions: points better than an average D-I team on a neutral court. Every D-I game is fitted at once, so they're adjusted for the opponent (beating good teams counts more) and for home, away or neutral site (road wins count more). Each game's margin counts at most ${T.cap || 25} points, and teams with few games are pulled slightly toward average. Updated every morning with the previous day's results. SOS = average rating of opponents faced. Rank change is vs a week ago. A home game is worth ${isNum(T.home_edge) ? T.home_edge.toFixed(1) : "—"} points vs a neutral site${isNum(T.home_edge_past) ? ` (this season ${isNum(T.home_edge_season) ? T.home_edge_season.toFixed(1) : "—"}, last ${T.home_seasons || 5} seasons ${T.home_edge_past.toFixed(1)} &mdash; this season counts for more as games are played)` : ""}.</p></div></div>
-      ${T.teams.length ? `<div class="panel"><div class="tbl top25"><table><thead><tr><th class="r">#</th><th>Team</th><th>Conf</th><th class="r">Record</th><th class="r">Rating</th><th class="r">SOS</th><th class="r">vs last wk</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-      <p class="foot">${T.rated || 0} teams rated (2+ D-I games). Games against non-D-I teams don't count. Early in the season there are few games per team, so expect bigger moves.</p>`
+        <p>Adjusted efficiency ratings built only from this season's box scores &mdash; wins and losses don't count, and nothing from preseason or earlier seasons is used. Every D-I game is fitted at once on points per 100 possessions, adjusted for the opponent and for home, away or neutral site. <b>Rating</b> = AdjO &minus; AdjD: points per 100 possessions better than an average D-I team on a neutral court. <b>AdjO</b> = points scored per 100 possessions vs an average defense (higher is better); <b>AdjD</b> = points allowed per 100 vs an average offense (lower is better); <b>Tempo</b> = possessions per 40 minutes vs an average opponent. SOS = average rating of opponents faced. Record is shown for reference only. Rank change is vs a week ago. This season a home game is worth ${isNum(T.home_edge) ? T.home_edge.toFixed(1) : "—"} points vs a neutral site${isNum(T.home_edge_100) ? ` (${T.home_edge_100.toFixed(1)} per 100 possessions)` : ""}; average D-I efficiency is ${isNum(T.avg_eff) ? T.avg_eff.toFixed(1) : "—"}.</p></div></div>
+      ${T.teams.length ? `<div class="panel"><div class="tbl top25"><table><thead><tr><th class="r">#</th><th>Team</th><th>Conf</th><th class="r">Record</th><th class="r">Rating</th><th class="r">AdjO</th><th class="r">AdjD</th><th class="r">Tempo</th><th class="r">SOS</th><th class="r">vs last wk</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+      <p class="foot">${T.rated || 0} teams rated (${T.min_games || 2}+ D-I games with a box score). Games against non-D-I teams don't count. There's no preseason starting point, so early in the season a few games decide a lot &mdash; expect big moves.</p>`
       : `<div class="empty">The rankings appear after the first few days of predictions.</div>`}`;
   }
 
