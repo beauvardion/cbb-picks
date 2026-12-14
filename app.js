@@ -711,6 +711,38 @@
     app.querySelectorAll("[data-bs]").forEach(b => b.addEventListener("click", () => { state.bSrc = b.dataset.bs; viewBreakdowns(); }));
   }
 
+  // Brier score / log loss of the model vs the market on the same yes/no question per game
+  function probPanel(P) {
+    if (!P) return "";
+    const names = { model: "Model (cover % used for bets)", raw: "Model alone (no market input)", cons: "6:30 consensus",
+      best: "Best odds at 6:30", close: "Closing line" };
+    const f5 = v => isNum(v) ? v.toFixed(4) : "—";
+    const verdict = (k, x) => {
+      if (k === "cons") return `<span class="muted">baseline</span>`;
+      const d = x.brier_vs_cons, se = x.brier_se;
+      if (!isNum(d) || !isNum(se) || se <= 0) return "—";
+      if (d + 2 * se < 0) return `<b class="pos">better than the market (clear)</b>`;
+      if (d - 2 * se > 0) return `<b class="neg">worse than the market (clear)</b>`;
+      return d < 0 ? `<span class="pos">better, not yet clear</span>` : `<span class="neg">worse, not yet clear</span>`;
+    };
+    const diff = (d, se) => isNum(d) ? `${d <= 0 ? MINUS : "+"}${Math.abs(d).toFixed(4)}${isNum(se) && se > 0 ? ` <span class="small">&plusmn;${(2 * se).toFixed(4)}</span>` : ""}` : "—";
+    const tbl = (mk, label) => {
+      const M = P[mk];
+      if (!M || !M.sources) return `<div class="panel"><h2>${label}</h2><div class="small">Not enough finished games yet${M && isNum(M.n) ? ` (${M.n})` : ""}.</div></div>`;
+      const rows = ["model", "raw", "cons", "best", "close"].filter(k => M.sources[k]).map(k => { const x = M.sources[k];
+        return `<tr><td>${k === "model" ? `<strong>${names[k]}</strong>` : names[k]}</td><td class="r num">${x.n}</td><td class="r num">${f5(x.brier)}</td><td class="r num">${f5(x.logloss)}</td>
+          <td class="r num ${x.brier_vs_cons < 0 ? "pos" : x.brier_vs_cons > 0 ? "neg" : ""}">${k === "cons" ? "—" : diff(x.brier_vs_cons, x.brier_se)}</td>
+          <td class="r num ${x.logloss_vs_cons < 0 ? "pos" : x.logloss_vs_cons > 0 ? "neg" : ""}">${k === "cons" ? "—" : diff(x.logloss_vs_cons, x.logloss_se)}</td>
+          <td>${verdict(k, x)}</td></tr>`; }).join("");
+      return `<div class="panel"><h2>${label}</h2><div class="small">${M.n} games &middot; ${mk === "spread" ? "home covered" : "went over"} ${pct(M.rate, 1)}</div>
+        <div class="tbl"><table><thead><tr><th></th><th class="r">Games</th><th class="r">Brier</th><th class="r">Log loss</th><th class="r">Brier vs 6:30</th><th class="r">Log loss vs 6:30</th><th></th></tr></thead>
+        <tbody>${rows}</tbody></table></div></div>`;
+    };
+    return `<h2 style="margin-top:28px">Probability scores: is the model sharper than the market?</h2>
+      <p class="small">Every source answers the same yes/no question for every finished game: <b>does the home team cover the 6:30 consensus spread?</b> and <b>does the game go over the 6:30 consensus total?</b> (pushes left out). Each source's probability comes from its own line and prices with the vig removed; quotes at a different line (best odds, the close) are converted to the 6:30 line with the game's margin/total spread. <b>Brier</b> = average squared miss; <b>log loss</b> punishes confident misses more. Lower is better; a coin flip scores 0.2500 / 0.6931, and a sharp market sits very close to that, so real edges show up in the 3rd&ndash;4th decimal. <b>vs 6:30</b> = source minus consensus on the same games (negative = better), &plusmn; about 2 standard errors &mdash; a difference smaller than that is still noise. The closing line comes from CBBD without prices, so even prices are assumed there.</p>
+      <div class="grid2">${tbl("spread", "Spreads")}${tbl("total", "Totals")}</div>`;
+  }
+
   // ---------- MODEL ACCURACY ----------
   function viewAccuracy() {
     const A = D.accuracy || {};
@@ -739,6 +771,7 @@
           <tr><th></th><th class="r">Games</th><th class="r">Margin miss</th><th class="r">Market</th><th class="r">Model − mkt</th><th class="r">Closer</th><th class="r">Winner</th>
           <th class="r">Total miss</th><th class="r">Market</th><th class="r">Model − mkt</th><th class="r">Model lean</th><th class="r">Went over</th></tr></thead>
           <tbody>${(A.weeks || []).map(row).join("")}</tbody></table></div></div>
+        ${probPanel(A.probs)}
         <p class="foot">Model − mkt below 0 (green) means the model was closer than the market that week. Model lean = average (model total − actual total); "went over" = share of games that finished above the 7am total. Neutral-site games are matched by team names.</p>`
       : `<div class="empty">Accuracy appears once this season's games have final scores.</div>`}`;
   }
