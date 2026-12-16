@@ -740,7 +740,33 @@
     };
     return `<h2 style="margin-top:28px">Probability scores: is the model sharper than the market?</h2>
       <p class="small">Every source answers the same yes/no question for every finished game: <b>does the home team cover the 6:30 consensus spread?</b> and <b>does the game go over the 6:30 consensus total?</b> (pushes left out). Each source's probability comes from its own line and prices with the vig removed; quotes at a different line (best odds, the close) are converted to the 6:30 line with the game's margin/total spread. <b>Brier</b> = average squared miss; <b>log loss</b> punishes confident misses more. Lower is better; a coin flip scores 0.2500 / 0.6931, and a sharp market sits very close to that, so real edges show up in the 3rd&ndash;4th decimal. <b>vs 6:30</b> = source minus consensus on the same games (negative = better), &plusmn; about 2 standard errors &mdash; a difference smaller than that is still noise. The closing line comes from CBBD without prices, so even prices are assumed there.</p>
-      <div class="grid2">${tbl("spread", "Spreads")}${tbl("total", "Totals")}</div>`;
+      <div class="grid2">${tbl("spread", "Spreads")}${tbl("total", "Totals")}</div>
+      ${weekly()}`;
+    function weekly() {
+      const mk = state.pMk || "spread", met = state.pMet || "brier", M = P[mk] || {};
+      const chip = (key, k, label, cur) => `<button type="button" class="chip" data-${key}="${k}" aria-pressed="${cur === k}">${label}</button>`;
+      const cell = (o) => {
+        if (!o || !isNum(o["d_" + met])) return `<td class="r num">—</td>`;
+        const d = o["d_" + met], se = o["se_" + met];
+        const cls = isNum(se) && d + 2 * se < 0 ? "pos" : isNum(se) && d - 2 * se > 0 ? "neg" : d < 0 ? "pos" : d > 0 ? "neg" : "";
+        const sure = isNum(se) && (d + 2 * se < 0 || d - 2 * se > 0);
+        return `<td class="r num ${cls}">${sure ? "<b>" : ""}${d <= 0 ? MINUS : "+"}${Math.abs(d).toFixed(4)}${sure ? "</b>" : ""}${isNum(se) ? ` <span class="small">&plusmn;${(2 * se).toFixed(4)}</span>` : ""}</td>`;
+      };
+      const row = (label, r, strong) => !r ? "" : `<tr${strong ? ' style="font-weight:600"' : ""}><td>${label}</td><td class="r num">${r.n}</td>
+        <td class="r num">${isNum(r.model && r.model[met]) ? r.model[met].toFixed(4) : "—"}</td>
+        <td class="r num">${r.cons && isNum(r.cons[met]) ? r.cons[met].toFixed(4) : "—"}</td>
+        ${cell(r.cons)}${cell(r.best)}${cell(r.close)}</tr>`;
+      const weeks = (M.weeks || []).slice().reverse();
+      const body = weeks.length ? row("Season", M.season_vs, true) + weeks.map(w => row(`Week ${w.week}`, w)).join("")
+        : `<tr><td colspan="7" class="small">Not enough finished games yet.</td></tr>`;
+      return `<div class="panel"><h2>By week: model vs the market</h2>
+        <div class="chips">${chip("pm", "spread", "Spreads", mk)}${chip("pm", "total", "Totals", mk)}
+          <span style="width:16px;display:inline-block"></span>${chip("pt", "brier", "Brier", met)}${chip("pt", "logloss", "Log loss", met)}</div>
+        <div class="tbl"><table><thead><tr><th>Week</th><th class="r">Games</th><th class="r">Model</th><th class="r">6:30 consensus</th>
+          <th class="r">Model vs 6:30 consensus</th><th class="r">Model vs best odds 6:30</th><th class="r">Model vs closing line</th></tr></thead>
+        <tbody>${body}</tbody></table></div>
+        <p class="small">${met === "brier" ? "Brier" : "Log loss"}, lower is better. "Model vs" = the model's score minus that source's on the same games: <span class="pos">negative (green) = the model was more accurate</span>, <span class="neg">positive (red) = the market was</span>. &plusmn; is about 2 standard errors; a <b>bold</b> number is bigger than that (a clear difference), anything else is still within the noise. A single week is a few hundred games, so expect weeks to bounce around &mdash; the Season row is the one to judge by. The closing-line column only counts games that have a CBBD close.</p></div>`;
+    }
   }
 
   // ---------- MODEL ACCURACY ----------
@@ -774,6 +800,8 @@
         ${probPanel(A.probs)}
         <p class="foot">Model − mkt below 0 (green) means the model was closer than the market that week. Model lean = average (model total − actual total); "went over" = share of games that finished above the 7am total. Neutral-site games are matched by team names.</p>`
       : `<div class="empty">Accuracy appears once this season's games have final scores.</div>`}`;
+    app.querySelectorAll("[data-pm]").forEach(b => b.addEventListener("click", () => { state.pMk = b.dataset.pm; viewAccuracy(); }));
+    app.querySelectorAll("[data-pt]").forEach(b => b.addEventListener("click", () => { state.pMet = b.dataset.pt; viewAccuracy(); }));
   }
 
 
