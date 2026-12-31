@@ -13,50 +13,74 @@ tr.bet td{background:#eaf7ee}.u{font-weight:700;color:#137333}.muted{color:#888}
 .kpi b{display:block;font-size:18px}
 </style></head><body>
 <header><h1>Model 3 &middot; Today</h1>
-<p>Thursday December 31, 2026 &middot; built 2026-12-31 06:49 ET &middot; possession simulator + game layer, priced on Model 1's earliest odds pull</p></header><main>
+<p>Thursday December 31, 2026 &middot; built 2026-12-31 07:10 ET &middot; possession simulator + game layer, priced on Model 1's earliest odds pull</p></header><main>
 <p class='note'><span class='chip'>Rule</span> spreads and totals: EV 6%+ at the best price (no spread bets when the spread is 25+ points; no bets in minor postseason events - NIT, CBI, Crown etc.; the NCAA tournament counts); stake = 1/8 Kelly, max 2% of the bankroll per bet, 25% per day. Stakes are % of the STARTING bankroll (1u = 1% of 100, the same every day).</p>
-<div><span class='kpi'>Bankroll<b>100.0</b></span><span class='kpi'>Record<b>0-0-0</b></span><span class='kpi'>Profit (u)<b>+0.00</b></span><span class='kpi'>ROI<b>-</b></span><span class='kpi'>Open bets<b>18</b></span></div>
-<p class='note'>spreads 0-0-0, +0.00u &middot; totals 0-0-0, +0.00u &middot; <a href='history.html'>every bet</a></p>
-<h2>Today's Model 3 run did not finish</h2><div class='err'>ecent call last):
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/internals/blocks.py&quot;, line 1179, in setitem
-    casted = np_can_hold_element(values.dtype, value)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/dtypes/cast.py&quot;, line 1859, in np_can_hold_element
-    raise LossySetitemError
-pandas.errors.LossySetitemError
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File &quot;/home/runner/work/cbb-model/cbb-model/model3/m3_today.py&quot;, line 707, in main
-    ledger = grade(ledger, m1, gt)
-             ^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/home/runner/work/cbb-model/cbb-model/model3/m3_today.py&quot;, line 528, in grade
-    L.loc[i, [&quot;result&quot;, &quot;profit&quot;, &quot;home_pts&quot;, &quot;away_pts&quot;, &quot;graded&quot;]] = [res, round(prof, 4), hp, ap,
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py&quot;, line 1010, in __setitem__
-    iloc._setitem_with_indexer(indexer, value, self.name)
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py&quot;, line 2651, in _setitem_with_indexer
-    self._setitem_with_indexer_split_path(indexer, value, name)
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py&quot;, line 2723, in _setitem_with_indexer_split_path
-    self._setitem_single_column(loc, v, pi)
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py&quot;, line 2898, in _setitem_single_column
-    self.obj._mgr.column_setitem(loc, plane_indexer, value)
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/internals/managers.py&quot;, line 1568, in column_setitem
-    new_mgr = col_mgr.setitem((idx,), value)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/internals/managers.py&quot;, line 625, in setitem
-    return self.apply(&quot;setitem&quot;, indexer=indexer, value=value)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/internals/managers.py&quot;, line 456, in apply
-    applied = getattr(b, f)(**kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/internals/blocks.py&quot;, line 1182, in setitem
-    nb = self.coerce_to_target_dtype(value, raise_on_upcast=True)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/internals/blocks.py&quot;, line 484, in coerce_to_target_dtype
-    raise TypeError(f&quot;Invalid value &#x27;{other}&#x27; for dtype &#x27;{self.values.dtype}&#x27;&quot;)
-TypeError: Invalid value &#x27;W&#x27; for dtype &#x27;float64&#x27;
-</div>
-<h2>Run notes</h2><div class='note'>MODEL 3 daily run for 2026-12-31 (season 2027)<br>[1] Downloading this season&#x27;s SportsDataverse files ...<br>  finals in the last 3 days (Model 1): 163, missing from SportsDataverse&#x27;s play-by-play: 51<br>  check game 401909770 differs in: is_transition (3 plays)<br>  !! ESPN direct fetch NOT used today (self-check failed): last night&#x27;s games are missing from the team ratings - picks are flagged<br>  schedule: 51 recent games marked final from Model 1&#x27;s results<br>[2] Possessions, chances, game table ...<br>    2,924 games played this season (latest 2026-12-30), 41 today  (42s)</div>
+<div><span class='kpi'>Bankroll<b>102.1</b></span><span class='kpi'>Record<b>10-8-0</b></span><span class='kpi'>Profit (u)<b>+2.13</b></span><span class='kpi'>ROI<b>+9.8%</b></span><span class='kpi'>Open bets<b>17</b></span></div>
+<p class='note'>spreads 6-5-0, +0.89u &middot; totals 4-3-0, +1.25u &middot; <a href='history.html'>every bet</a></p>
+<h2>Bets: 7 spreads, 10 totals (20.52u)</h2>
+<div class='wrap'><table><tr><th>Tip</th><th>Game</th><th>Bet</th><th>Line</th><th>Price</th><th>Book</th><th>Win %</th><th>EV</th><th>Stake</th></tr>
+<tr class='bet'><td>21:00</td><td>UC Santa Barbara Gauchos at California Baptist Lancers</td><td><b>UC Santa Barbara Gauchos</b></td><td>-8</td><td>-116</td><td>LowVig.ag</td><td>57.2%</td><td>+10.1%</td><td class='u'>1.47u</td></tr>
+<tr class='bet'><td>15:00</td><td>West Georgia Wolves at Lipscomb Bisons</td><td><b>West Georgia Wolves</b></td><td>+6.5</td><td>-101</td><td>LowVig.ag</td><td>54.3%</td><td>+8.0%</td><td class='u'>1.01u</td></tr>
+<tr class='bet'><td>18:00</td><td>Western Kentucky Hilltoppers at Kennesaw State Owls</td><td><b>Kennesaw State Owls</b></td><td>+1.5</td><td>-113</td><td>DraftKings</td><td>57.2%</td><td>+7.8%</td><td class='u'>1.10u</td></tr>
+<tr class='bet'><td>14:00</td><td>UL Monroe Warhawks at Old Dominion Monarchs</td><td><b>UL Monroe Warhawks</b></td><td>+14.5</td><td>-121</td><td>BetRivers</td><td>58.9%</td><td>+7.6%</td><td class='u'>1.15u</td></tr>
+<tr class='bet'><td>13:00</td><td>Monmouth Hawks at Stony Brook Seawolves</td><td><b>Stony Brook Seawolves</b></td><td>-7.5</td><td>-101</td><td>LowVig.ag</td><td>53.9%</td><td>+7.3%</td><td class='u'>0.92u</td></tr>
+<tr class='bet'><td>14:00</td><td>Florida Gulf Coast Eagles at Central Arkansas Bears</td><td><b>Central Arkansas Bears</b></td><td>-6.5</td><td>-113</td><td>BetRivers</td><td>56.3%</td><td>+6.1%</td><td class='u'>0.87u</td></tr>
+<tr class='bet'><td>16:00</td><td>North Florida Ospreys at Abilene Christian Wildcats</td><td><b>North Florida Ospreys</b></td><td>+7</td><td>-109</td><td>LowVig.ag</td><td>53.2%</td><td>+6.1%</td><td class='u'>0.83u</td></tr>
+</table></div>
+<div class='wrap'><table><tr><th>Tip</th><th>Game</th><th>Bet</th><th>Line</th><th>Price</th><th>Book</th><th>Win %</th><th>EV</th><th>Stake</th></tr>
+<tr class='bet'><td>16:00</td><td>Cal State Northridge Matadors at Sacramento State Hornets</td><td><b>Under</b></td><td>168</td><td>-108</td><td>LowVig.ag</td><td>57.0%</td><td>+12.2%</td><td class='u'>1.64u</td></tr>
+<tr class='bet'><td>18:00</td><td>Charlotte 49ers at Florida Atlantic Owls</td><td><b>Over</b></td><td>150.5</td><td>-117</td><td>BetRivers</td><td>60.4%</td><td>+12.0%</td><td class='u'>1.76u</td></tr>
+<tr class='bet'><td>20:00</td><td>North Texas Mean Green at Wichita State Shockers</td><td><b>Under</b></td><td>146.5</td><td>-105</td><td>Bovada</td><td>57.1%</td><td>+11.5%</td><td class='u'>1.51u</td></tr>
+<tr class='bet'><td>15:00</td><td>Jacksonville Dolphins at UT Arlington Mavericks</td><td><b>Over</b></td><td>150.5</td><td>-113</td><td>LowVig.ag</td><td>58.8%</td><td>+10.9%</td><td class='u'>1.53u</td></tr>
+<tr class='bet'><td>15:30</td><td>Missouri State Bears at Sam Houston Bearkats</td><td><b>Under</b></td><td>144.5</td><td>-115</td><td>Bovada</td><td>59.2%</td><td>+10.8%</td><td class='u'>1.55u</td></tr>
+<tr class='bet'><td>17:00</td><td>Middle Tennessee Blue Raiders at Jacksonville State Gamecocks</td><td><b>Over</b></td><td>138.5</td><td>-115</td><td>FanDuel</td><td>58.3%</td><td>+9.1%</td><td class='u'>1.30u</td></tr>
+<tr class='bet'><td>17:00</td><td>UC San Diego Tritons at Cal State Fullerton Titans</td><td><b>Under</b></td><td>165.5</td><td>-117</td><td>BetRivers</td><td>58.3%</td><td>+8.1%</td><td class='u'>1.19u</td></tr>
+<tr class='bet'><td>14:00</td><td>North Carolina A&amp;T Aggies at Elon Phoenix</td><td><b>Under</b></td><td>148.5</td><td>-115</td><td>BetRivers</td><td>57.1%</td><td>+6.7%</td><td class='u'>0.96u</td></tr>
+<tr class='bet'><td>20:30</td><td>Tennessee State Tigers at Southern Indiana Screaming Eagles</td><td><b>Over</b></td><td>148.5</td><td>-115</td><td>FanDuel</td><td>56.9%</td><td>+6.3%</td><td class='u'>0.91u</td></tr>
+<tr class='bet'><td>17:00</td><td>Marquette Golden Eagles at Creighton Bluejays</td><td><b>Over</b></td><td>145.5</td><td>-108</td><td>LowVig.ag</td><td>55.1%</td><td>+6.1%</td><td class='u'>0.82u</td></tr>
+</table></div>
+<h2>Every game</h2><div class='wrap'><table><tr><th>Tip</th><th>Game</th><th>M3 margin</th><th>Cons. spread</th><th>Spread side</th><th>EV</th><th>M3 total</th><th>Cons. total</th><th>Total side</th><th>EV</th></tr>
+<tr><td>13:00</td><td>Troy Trojans at App State Mountaineers</td><td>+6.2</td><td>-8.5</td><td>Troy Trojans +8.5</td><td>+4.2%</td><td>133.9</td><td>135.5</td><td>Under 136.5</td><td>+0.9%</td></tr>
+<tr><td>13:00</td><td>Southern Miss Golden Eagles at Georgia State Panthers</td><td>+6.7</td><td>-7</td><td>Southern Miss Golden Eagles +7.5</td><td>-3.6%</td><td>151.3</td><td>149.5</td><td>Over 148.5</td><td>+1.9%</td></tr>
+<tr class='bet'><td>13:00</td><td>Monmouth Hawks at Stony Brook Seawolves</td><td>+8.5</td><td>-7.5</td><td>Stony Brook Seawolves -7.5</td><td>+7.3%</td><td>134.4</td><td>137</td><td>Under 137</td><td>-0.1%</td></tr>
+<tr><td>14:00</td><td>North Alabama Lions at Bellarmine Knights</td><td>+5.0</td><td>-5.5</td><td>Bellarmine Knights -3.5</td><td>+4.4%</td><td>145.3</td><td>144.5</td><td>Under 145.5</td><td>-3.8%</td></tr>
+<tr class='bet'><td>14:00</td><td>Florida Gulf Coast Eagles at Central Arkansas Bears</td><td>+8.0</td><td>-7.5</td><td>Central Arkansas Bears -6.5</td><td>+6.1%</td><td>152.4</td><td>154.5</td><td>Under 155.5</td><td>+4.0%</td></tr>
+<tr class='bet'><td>14:00</td><td>North Carolina A&amp;T Aggies at Elon Phoenix</td><td>+5.8</td><td>-6.5</td><td>Elon Phoenix -6</td><td>-1.1%</td><td>145.2</td><td>146.5</td><td>Under 148.5</td><td>+6.7%</td></tr>
+<tr><td>14:00</td><td>Arkansas State Red Wolves at James Madison Dukes</td><td>+7.0</td><td>-3</td><td>James Madison Dukes -1.5</td><td>+5.7%</td><td>163.7</td><td>162.5</td><td>Over 162</td><td>-1.4%</td></tr>
+<tr class='bet'><td>14:00</td><td>UL Monroe Warhawks at Old Dominion Monarchs</td><td>+11.1</td><td>-13.5</td><td>UL Monroe Warhawks +14.5</td><td>+7.6%</td><td>136.6</td><td>140.5</td><td>Under 141</td><td>+5.1%</td></tr>
+<tr><td>14:00</td><td>Austin Peay Governors at Queens University Royals</td><td>+6.0</td><td>-6.5</td><td>Queens University Royals -5.5</td><td>-1.2%</td><td>161.9</td><td>163.5</td><td>Under 164.5</td><td>+3.8%</td></tr>
+<tr><td>14:00</td><td>Campbell Fighting Camels at UNC Wilmington Seahawks</td><td>+5.4</td><td>-8.5</td><td>Campbell Fighting Camels +9.5</td><td>-0.2%</td><td>153.3</td><td>152.5</td><td>Over 152.5</td><td>-2.2%</td></tr>
+<tr><td>14:00</td><td>Drexel Dragons at William &amp; Mary Tribe</td><td>+8.2</td><td>-9.5</td><td>Drexel Dragons +9.5</td><td>-1.5%</td><td>152.8</td><td>154.5</td><td>Under 155</td><td>+3.2%</td></tr>
+<tr><td>15:00</td><td>Louisiana Tech Bulldogs at Coastal Carolina Chanticleers</td><td>+0.1</td><td>+1</td><td>Coastal Carolina Chanticleers +1.5</td><td>-2.5%</td><td>134.5</td><td>136</td><td>Under 136.5</td><td>-3.1%</td></tr>
+<tr><td>15:00</td><td>Louisiana Ragin&#x27; Cajuns at Georgia Southern Eagles</td><td>-0.2</td><td>-1.5</td><td>Louisiana Ragin&#x27; Cajuns +1.5</td><td>+1.9%</td><td>138.2</td><td>140</td><td>Under 140.5</td><td>+0.9%</td></tr>
+<tr class='bet'><td>15:00</td><td>West Georgia Wolves at Lipscomb Bisons</td><td>+3.9</td><td>-6.5</td><td>West Georgia Wolves +6.5</td><td>+8.0%</td><td>163.8</td><td>165.5</td><td>Under 166</td><td>+5.4%</td></tr>
+<tr class='bet'><td>15:00</td><td>Jacksonville Dolphins at UT Arlington Mavericks</td><td>+2.3</td><td>-3.5</td><td>Jacksonville Dolphins +3.5</td><td>-2.5%</td><td>157.4</td><td>151.5</td><td>Over 150.5</td><td>+10.9%</td></tr>
+<tr class='bet'><td>15:30</td><td>Missouri State Bears at Sam Houston Bearkats</td><td>+14.0</td><td>-15.5</td><td>Missouri State Bears +15.5</td><td>+0.2%</td><td>137.0</td><td>144</td><td>Under 144.5</td><td>+10.8%</td></tr>
+<tr class='bet'><td>16:00</td><td>North Florida Ospreys at Abilene Christian Wildcats</td><td>+4.2</td><td>-6.5</td><td>North Florida Ospreys +7</td><td>+6.1%</td><td>160.4</td><td>163.5</td><td>Under 163.5</td><td>+5.2%</td></tr>
+<tr><td>16:00</td><td>Northeastern Huskies at Charleston Cougars</td><td>+8.2</td><td>-7.5</td><td>Charleston Cougars -7.5</td><td>+1.4%</td><td>164.0</td><td>163</td><td>Over 162.5</td><td>-0.9%</td></tr>
+<tr><td>16:00</td><td>South Alabama Jaguars at Marshall Thundering Herd</td><td>+6.6</td><td>-8.5</td><td>South Alabama Jaguars +8.5</td><td>+2.0%</td><td>145.3</td><td>145.5</td><td>Under 146.5</td><td>-2.7%</td></tr>
+<tr><td>16:00</td><td>Portland State Vikings at Montana State Bobcats</td><td>+6.9</td><td>-7.5</td><td>Montana State Bobcats -6.5</td><td>+0.9%</td><td>148.0</td><td>150</td><td>Under 150</td><td>+1.3%</td></tr>
+<tr><td>16:00</td><td>Florida International Panthers at New Mexico State Aggies</td><td>+1.4</td><td>-2.5</td><td>Florida International Panthers +3</td><td>+0.6%</td><td>154.7</td><td>152.5</td><td>Over 151.5</td><td>+1.1%</td></tr>
+<tr class='bet'><td>16:00</td><td>Cal State Northridge Matadors at Sacramento State Hornets</td><td>+0.5</td><td>+1.5</td><td>Sacramento State Hornets +1.5</td><td>+0.3%</td><td>162.5</td><td>167.5</td><td>Under 168</td><td>+12.2%</td></tr>
+<tr><td>16:00</td><td>Cal State Bakersfield Roadrunners at Utah Valley Wolverines</td><td>+6.3</td><td>-5.5</td><td>Utah Valley Wolverines -4.5</td><td>+0.8%</td><td>151.6</td><td>152</td><td>Under 153.5</td><td>-0.9%</td></tr>
+<tr><td>16:00</td><td>Northern Arizona Lumberjacks at Weber State Wildcats</td><td>-4.6</td><td>+4</td><td>Northern Arizona Lumberjacks -2.5</td><td>-5.3%</td><td>150.8</td><td>153</td><td>Under 153.5</td><td>+5.3%</td></tr>
+<tr><td>16:00</td><td>Eastern Kentucky Colonels at West Florida Argonauts</td><td>-0.5</td><td>-1.5</td><td>Eastern Kentucky Colonels +1.5</td><td>-0.0%</td><td>148.1</td><td>148.5</td><td>Under 148.5</td><td>-1.4%</td></tr>
+<tr><td>16:30</td><td>Southeast Missouri State Redhawks at Eastern Illinois Panthers</td><td>-3.8</td><td>+4.5</td><td>Southeast Missouri State Redhawks -3.5</td><td>-0.0%</td><td>139.6</td><td>141.5</td><td>Under 141.5</td><td>-0.5%</td></tr>
+<tr class='bet'><td>17:00</td><td>UC San Diego Tritons at Cal State Fullerton Titans</td><td>+6.8</td><td>-5.5</td><td>Cal State Fullerton Titans -5.5</td><td>+4.3%</td><td>161.2</td><td>163.5</td><td>Under 165.5</td><td>+8.1%</td></tr>
+<tr class='bet'><td>17:00</td><td>Marquette Golden Eagles at Creighton Bluejays</td><td>+0.4</td><td>-1.5</td><td>Marquette Golden Eagles +2</td><td>+1.8%</td><td>148.9</td><td>146.5</td><td>Over 145.5</td><td>+6.1%</td></tr>
+<tr><td>17:00</td><td>Southern Utah Thunderbirds at Eastern Washington Eagles</td><td>+5.8</td><td>-5.5</td><td>Eastern Washington Eagles -5.5</td><td>-0.7%</td><td>148.4</td><td>151</td><td>Under 153.5</td><td>+0.6%</td></tr>
+<tr class='bet'><td>17:00</td><td>Middle Tennessee Blue Raiders at Jacksonville State Gamecocks</td><td>-0.7</td><td>-1.5</td><td>Middle Tennessee Blue Raiders +1.5</td><td>+1.4%</td><td>143.8</td><td>139.5</td><td>Over 138.5</td><td>+9.1%</td></tr>
+<tr><td>17:00</td><td>Cal Poly Mustangs at UC Riverside Highlanders</td><td>-0.4</td><td>-1</td><td>Cal Poly Mustangs +1.5</td><td>-0.8%</td><td>159.7</td><td>161.5</td><td>Under 162.5</td><td>+5.9%</td></tr>
+<tr class='bet'><td>18:00</td><td>Charlotte 49ers at Florida Atlantic Owls</td><td>-3.8</td><td>+2.5</td><td>Charlotte 49ers -1.5</td><td>-0.7%</td><td>158.3</td><td>151.5</td><td>Over 150.5</td><td>+12.0%</td></tr>
+<tr class='bet'><td>18:00</td><td>Western Kentucky Hilltoppers at Kennesaw State Owls</td><td>+3.0</td><td>+1.5</td><td>Kennesaw State Owls +1.5</td><td>+7.8%</td><td>156.9</td><td>158.5</td><td>Under 159</td><td>+3.6%</td></tr>
+<tr><td>18:00</td><td>UC Irvine Anteaters at Long Beach State Beach</td><td>-9.4</td><td>+10.5</td><td>UC Irvine Anteaters -8.5</td><td>+4.3%</td><td>140.1</td><td>145</td><td>Under 145.5</td><td>+5.7%</td></tr>
+<tr><td>18:00</td><td>Northern Colorado Bears at Montana Grizzlies</td><td>+5.5</td><td>-5</td><td>Montana Grizzlies -4.5</td><td>+2.5%</td><td>143.9</td><td>144.5</td><td>Under 145</td><td>-0.4%</td></tr>
+<tr><td>19:00</td><td>UConn Huskies at Butler Bulldogs</td><td>-7.8</td><td>+8</td><td>UConn Huskies -8</td><td>+2.8%</td><td>146.3</td><td>144</td><td>Over 144</td><td>+1.9%</td></tr>
+<tr><td>20:00</td><td>Cornell Big Red at Gonzaga Bulldogs</td><td>+29.0</td><td>-32.5</td><td>Cornell Big Red +32.5</td><td>+1.8%</td><td>167.6</td><td>166.5</td><td>Under 167.5</td><td>-1.6%</td></tr>
+<tr class='bet'><td>20:00</td><td>North Texas Mean Green at Wichita State Shockers</td><td>+8.5</td><td>-9.5</td><td>North Texas Mean Green +10</td><td>-1.6%</td><td>141.0</td><td>145.5</td><td>Under 146.5</td><td>+11.5%</td></tr>
+<tr class='bet'><td>20:30</td><td>Tennessee State Tigers at Southern Indiana Screaming Eagles</td><td>-5.9</td><td>+8</td><td>Southern Indiana Screaming Eagles +8.5</td><td>+2.2%</td><td>152.9</td><td>149.5</td><td>Over 148.5</td><td>+6.3%</td></tr>
+<tr class='bet'><td>21:00</td><td>UC Santa Barbara Gauchos at California Baptist Lancers</td><td>-10.6</td><td>+8.5</td><td>UC Santa Barbara Gauchos -8</td><td>+10.1%</td><td>139.9</td><td>140</td><td>Under 141.5</td><td>-2.3%</td></tr>
+<tr><td>21:00</td><td>Utah Tech Trailblazers at Idaho Vandals</td><td>+7.9</td><td>-6</td><td>Idaho Vandals -5.5</td><td>+2.9%</td><td>154.7</td><td>155.5</td><td>Over 154.5</td><td>-2.5%</td></tr>
+</table></div><p class='note'>M3 margin = Model 3's predicted home margin (after the game layer); EV at the best price shown. <a href='picks.csv'>today's full table (csv)</a> &middot; <a href='bets_ledger.csv'>ledger (csv)</a></p>
+<h2>Run notes</h2><div class='note'>MODEL 3 daily run for 2026-12-31 (season 2027)<br>[1] Downloading this season&#x27;s SportsDataverse files ...<br>  finals in the last 3 days (Model 1): 163, missing from SportsDataverse&#x27;s play-by-play: 51<br>  ESPN self-check passed on games 401909770, 401944365 (small differences in derived flags: is_transition (3 plays), is_transition (4 plays))<br>  ESPN: added 51 games (51 with play-by-play, 51 with player box)<br>[2] Possessions, chances, game table ...<br>    2,924 games played this season (latest 2026-12-30), 41 today  (40s)<br>[2b] Player availability and context ...<br>[3] Team filter ...<br>[4] Simulated 41 games x 5,000  (36s)<br>[5] Roster change, player ratings, game layer ...<br>[6] Pricing from Model 1&#x27;s daily_picks_2026-12-31_064415.csv (odds pulled 2026-12-31 06:30:00)<br>    41 games priced: 7 spread bets, 10 total bets</div>
 <p class='note'><a href='../'>&larr; Main site</a></p></main></body></html>
