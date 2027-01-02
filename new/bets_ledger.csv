@@ -1,42 +1,117 @@
 date,game_id,market,side,pick,line,price,book,ev,win_p,stake_pct,bank_before,stake,home_team,away_team,result,profit,home_pts,away_pts,graded
-2026-12-30,401911067,spread,Away,Akron Zips,-3.5,-106,LowVig.ag,0.0688,0.55,0.0091,100.0,0.91,Massachusetts Minutemen,Akron Zips,W,0.8585,70.0,81.0,2026-12-31 07:06
-2026-12-30,401911835,spread,Home,Mercer Bears,1.5,-120,BetMGM,0.0782,0.5881,0.0117,100.0,1.17,Mercer Bears,East Tennessee State Buccaneers,L,-1.17,80.0,82.0,2026-12-31 07:06
-2026-12-30,401911835,total,Under,Under,155.0,-108,LowVig.ag,0.0669,0.5409,0.009,100.0,0.9,Mercer Bears,East Tennessee State Buccaneers,L,-0.9,80.0,82.0,2026-12-31 07:06
-2026-12-30,401911836,spread,Away,Furman Paladins,-6.5,-114,BetRivers,0.0989,0.5854,0.0141,100.0,1.41,VMI Keydets,Furman Paladins,L,-1.41,78.0,83.0,2026-12-31 07:06
-2026-12-30,401911837,spread,Home,Western Carolina Catamounts,-2.5,-111,LowVig.ag,0.084,0.5702,0.0116,100.0,1.16,Western Carolina Catamounts,Chattanooga Mocs,L,-1.16,73.0,72.0,2026-12-31 07:06
-2026-12-30,401918097,spread,Home,Notre Dame Fighting Irish,-5.5,-106,LowVig.ag,0.0883,0.56,0.0117,100.0,1.17,Notre Dame Fighting Irish,Stanford Cardinal,W,1.1038,60.0,49.0,2026-12-31 07:06
-2026-12-30,401918098,total,Under,Under,155.0,-110,Bovada,0.0683,0.5467,0.0094,100.0,0.94,Georgia Tech Yellow Jackets,Duke Blue Devils,W,0.8545,60.0,80.0,2026-12-31 07:06
-2026-12-30,401919214,spread,Away,Green Bay Phoenix,3.5,-115,BetMGM,0.0683,0.5714,0.0098,100.0,0.98,Oakland Golden Grizzlies,Green Bay Phoenix,L,-0.98,72.0,57.0,2026-12-31 07:06
-2026-12-30,401919216,spread,Away,Northern Illinois Huskies,-1.0,-110,Bovada,0.0766,0.554,0.0105,100.0,1.05,Youngstown State Penguins,Northern Illinois Huskies,W,0.9545,74.0,77.0,2026-12-31 07:06
-2026-12-30,401920580,total,Over,Over,129.5,-108,LowVig.ag,0.0619,0.5514,0.0084,100.0,0.84,DePaul Blue Demons,Seton Hall Pirates,W,0.7778,73.0,64.0,2026-12-31 07:06
-2026-12-30,401920899,spread,Away,Colorado State Rams,11.0,100,LowVig.ag,0.0851,0.5225,0.0106,100.0,1.06,Wisconsin Badgers,Colorado State Rams,W,1.06,69.0,61.0,2026-12-31 07:06
-2026-12-30,401921248,spread,Home,Navy Midshipmen,2.0,-106,LowVig.ag,0.1206,0.558,0.016,100.0,1.6,Navy Midshipmen,Lafayette Leopards,W,1.5094,69.0,67.0,2026-12-31 07:06
-2026-12-30,401925736,total,Under,Under,167.5,-110,Bovada,0.0771,0.5642,0.0106,100.0,1.06,Michigan Wolverines,Toledo Rockets,W,0.9636,86.0,61.0,2026-12-31 07:06
-2026-12-30,401927335,total,Under,Under,142.5,-109,BetRivers,0.0746,0.5604,0.0102,100.0,1.02,Loyola Chicago Ramblers,George Washington Revolutionaries,L,-1.02,93.0,98.0,2026-12-31 07:06
-2026-12-30,401927338,total,Over,Over,142.5,-122,BetRivers,0.1303,0.6212,0.0199,100.0,1.99,George Mason Patriots,Richmond Spiders,W,1.6311,87.0,74.0,2026-12-31 07:06
-2026-12-30,401927749,spread,Away,East Carolina Pirates,19.5,-125,BetRivers,0.1791,0.6551,0.02,100.0,2.0,Memphis Tigers,East Carolina Pirates,W,1.6,89.0,73.0,2026-12-31 07:06
-2026-12-30,401927750,total,Over,Over,151.5,-110,BetRivers,0.0767,0.564,0.0106,100.0,1.06,Rice Owls,Temple Owls,L,-1.06,60.0,59.0,2026-12-31 07:06
-2026-12-30,401927751,spread,Home,Tulsa Golden Hurricane,-3.5,-101,LowVig.ag,0.1176,0.5616,0.0148,100.0,1.48,Tulsa Golden Hurricane,South Florida Bulls,L,-1.48,87.0,88.0,2026-12-31 07:06
-2026-12-31,401905212,spread,Home,Stony Brook Seawolves,-7.5,-101,LowVig.ag,0.0731,0.5392,0.0092,102.1332,0.92,Stony Brook Seawolves,Monmouth Hawks,L,-0.92,56.0,54.0,2027-01-01 06:47
-2026-12-31,401905214,total,Under,Under,148.5,-115,BetRivers,0.067,0.5707,0.0096,102.1332,0.96,Elon Phoenix,North Carolina A&T Aggies,W,0.8348,65.0,74.0,2027-01-01 06:47
-2026-12-31,401905604,total,Over,Over,138.5,-115,FanDuel,0.0907,0.5834,0.013,102.1332,1.3,Jacksonville State Gamecocks,Middle Tennessee Blue Raiders,L,-1.3,62.0,61.0,2027-01-01 06:47
-2026-12-31,401905605,spread,Home,Kennesaw State Owls,1.5,-113,DraftKings,0.0782,0.572,0.011,102.1332,1.1,Kennesaw State Owls,Western Kentucky Hilltoppers,L,-1.1,61.0,65.0,2027-01-01 06:47
-2026-12-31,401905606,total,Under,Under,144.5,-115,Bovada,0.1076,0.5924,0.0155,102.1332,1.55,Sam Houston Bearkats,Missouri State Bears,L,-1.55,70.0,76.0,2027-01-01 06:47
-2026-12-31,401911711,total,Over,Over,148.5,-115,FanDuel,0.0633,0.5687,0.0091,102.1332,0.91,Southern Indiana Screaming Eagles,Tennessee State Tigers,L,-0.91,67.0,80.0,2027-01-01 06:47
-2026-12-31,401911963,spread,Away,UL Monroe Warhawks,14.5,-121,BetRivers,0.0759,0.5891,0.0115,102.1332,1.15,Old Dominion Monarchs,UL Monroe Warhawks,W,0.9504,68.0,61.0,2027-01-01 06:47
-2026-12-31,401917387,total,Under,Under,165.5,-117,BetRivers,0.0814,0.583,0.0119,102.1332,1.19,Cal State Fullerton Titans,UC San Diego Tritons,L,-1.19,92.0,101.0,2027-01-01 06:47
-2026-12-31,401917389,spread,Away,UC Santa Barbara Gauchos,-8.0,-116,LowVig.ag,0.1012,0.5721,0.0147,102.1332,1.47,California Baptist Lancers,UC Santa Barbara Gauchos,L,-1.47,57.0,64.0,2027-01-01 06:47
-2026-12-31,401917391,total,Under,Under,168.0,-108,LowVig.ag,0.1216,0.5702,0.0164,102.1332,1.64,Sacramento State Hornets,Cal State Northridge Matadors,W,1.5185,66.0,81.0,2027-01-01 06:47
-2026-12-31,401917911,spread,Away,West Georgia Wolves,6.5,-101,LowVig.ag,0.0799,0.5426,0.0101,102.1332,1.01,Lipscomb Bisons,West Georgia Wolves,L,-1.01,83.0,74.0,2027-01-01 06:47
-2026-12-31,401917947,spread,Home,Central Arkansas Bears,-6.5,-113,BetRivers,0.0613,0.563,0.0087,102.1332,0.87,Central Arkansas Bears,Florida Gulf Coast Eagles,L,-0.87,64.0,67.0,2027-01-01 06:47
-2026-12-31,401917975,spread,Away,North Florida Ospreys,7.0,-109,LowVig.ag,0.0609,0.5321,0.0083,102.1332,0.83,Abilene Christian Wildcats,North Florida Ospreys,W,0.7615,69.0,76.0,2027-01-01 06:47
-2026-12-31,401920582,total,Over,Over,145.5,-108,LowVig.ag,0.061,0.5509,0.0082,102.1332,0.82,Creighton Bluejays,Marquette Golden Eagles,W,0.7593,91.0,81.0,2027-01-01 06:47
-2026-12-31,401920885,total,Over,Over,150.5,-113,LowVig.ag,0.1087,0.5882,0.0153,102.1332,1.53,UT Arlington Mavericks,Jacksonville Dolphins,L,-1.53,65.0,76.0,2027-01-01 06:47
-2026-12-31,401927752,total,Over,Over,150.5,-117,BetRivers,0.1201,0.6039,0.0176,102.1332,1.76,Florida Atlantic Owls,Charlotte 49ers,W,1.5043,82.0,77.0,2027-01-01 06:47
-2026-12-31,401927753,total,Under,Under,146.5,-105,Bovada,0.1153,0.5713,0.0151,102.1332,1.51,Wichita State Shockers,North Texas Mean Green,L,-1.51,80.0,78.0,2027-01-01 06:47
-2027-01-01,401920284,spread,Away,Canisius Golden Griffins,13.0,-101,LowVig.ag,0.1036,0.536,0.0131,95.102,1.31,Marist Red Foxes,Canisius Golden Griffins,,,,,
-2027-01-01,401924031,spread,Home,Longwood Lancers,-2.5,-106,LowVig.ag,0.2312,0.6335,0.02,95.102,2.0,Longwood Lancers,Charleston Southern Buccaneers,,,,,
-2027-01-01,401924033,spread,Home,Radford Highlanders,-1.0,-106,LowVig.ag,0.1107,0.5534,0.0147,95.102,1.47,Radford Highlanders,Presbyterian Blue Hose,,,,,
-2027-01-01,401924034,spread,Away,UNC Asheville Bulldogs,1.5,-110,FanDuel,0.0716,0.5613,0.0098,95.102,0.98,South Carolina Upstate Spartans,UNC Asheville Bulldogs,,,,,
-2027-01-01,401924034,total,Under,Under,144.5,-110,BetRivers,0.0697,0.5603,0.0096,95.102,0.96,South Carolina Upstate Spartans,UNC Asheville Bulldogs,,,,,
-2027-01-01,401924849,total,Over,Over,152.5,-115,FanDuel,0.0998,0.5883,0.0143,95.102,1.43,Sacred Heart Pioneers,Niagara Purple Eagles,,,,,
+2026-12-30,401911067,spread,Away,Akron Zips,-3.5,-106.0,LowVig.ag,0.0688,0.55,0.0091,100.0,0.91,Massachusetts Minutemen,Akron Zips,W,0.8585,70.0,81.0,2026-12-31 07:06
+2026-12-30,401911835,spread,Home,Mercer Bears,1.5,-120.0,BetMGM,0.0782,0.5881,0.0117,100.0,1.17,Mercer Bears,East Tennessee State Buccaneers,L,-1.17,80.0,82.0,2026-12-31 07:06
+2026-12-30,401911835,total,Under,Under,155.0,-108.0,LowVig.ag,0.0669,0.5409,0.009,100.0,0.9,Mercer Bears,East Tennessee State Buccaneers,L,-0.9,80.0,82.0,2026-12-31 07:06
+2026-12-30,401911836,spread,Away,Furman Paladins,-6.5,-114.0,BetRivers,0.0989,0.5854,0.0141,100.0,1.41,VMI Keydets,Furman Paladins,L,-1.41,78.0,83.0,2026-12-31 07:06
+2026-12-30,401911837,spread,Home,Western Carolina Catamounts,-2.5,-111.0,LowVig.ag,0.084,0.5702,0.0116,100.0,1.16,Western Carolina Catamounts,Chattanooga Mocs,L,-1.16,73.0,72.0,2026-12-31 07:06
+2026-12-30,401918097,spread,Home,Notre Dame Fighting Irish,-5.5,-106.0,LowVig.ag,0.0883,0.56,0.0117,100.0,1.17,Notre Dame Fighting Irish,Stanford Cardinal,W,1.1038,60.0,49.0,2026-12-31 07:06
+2026-12-30,401918098,total,Under,Under,155.0,-110.0,Bovada,0.0683,0.5467,0.0094,100.0,0.94,Georgia Tech Yellow Jackets,Duke Blue Devils,W,0.8545,60.0,80.0,2026-12-31 07:06
+2026-12-30,401919214,spread,Away,Green Bay Phoenix,3.5,-115.0,BetMGM,0.0683,0.5714,0.0098,100.0,0.98,Oakland Golden Grizzlies,Green Bay Phoenix,L,-0.98,72.0,57.0,2026-12-31 07:06
+2026-12-30,401919216,spread,Away,Northern Illinois Huskies,-1.0,-110.0,Bovada,0.0766,0.554,0.0105,100.0,1.05,Youngstown State Penguins,Northern Illinois Huskies,W,0.9545,74.0,77.0,2026-12-31 07:06
+2026-12-30,401920580,total,Over,Over,129.5,-108.0,LowVig.ag,0.0619,0.5514,0.0084,100.0,0.84,DePaul Blue Demons,Seton Hall Pirates,W,0.7778,73.0,64.0,2026-12-31 07:06
+2026-12-30,401920899,spread,Away,Colorado State Rams,11.0,100.0,LowVig.ag,0.0851,0.5225,0.0106,100.0,1.06,Wisconsin Badgers,Colorado State Rams,W,1.06,69.0,61.0,2026-12-31 07:06
+2026-12-30,401921248,spread,Home,Navy Midshipmen,2.0,-106.0,LowVig.ag,0.1206,0.558,0.016,100.0,1.6,Navy Midshipmen,Lafayette Leopards,W,1.5094,69.0,67.0,2026-12-31 07:06
+2026-12-30,401925736,total,Under,Under,167.5,-110.0,Bovada,0.0771,0.5642,0.0106,100.0,1.06,Michigan Wolverines,Toledo Rockets,W,0.9636,86.0,61.0,2026-12-31 07:06
+2026-12-30,401927335,total,Under,Under,142.5,-109.0,BetRivers,0.0746,0.5604,0.0102,100.0,1.02,Loyola Chicago Ramblers,George Washington Revolutionaries,L,-1.02,93.0,98.0,2026-12-31 07:06
+2026-12-30,401927338,total,Over,Over,142.5,-122.0,BetRivers,0.1303,0.6212,0.0199,100.0,1.99,George Mason Patriots,Richmond Spiders,W,1.6311,87.0,74.0,2026-12-31 07:06
+2026-12-30,401927749,spread,Away,East Carolina Pirates,19.5,-125.0,BetRivers,0.1791,0.6551,0.02,100.0,2.0,Memphis Tigers,East Carolina Pirates,W,1.6,89.0,73.0,2026-12-31 07:06
+2026-12-30,401927750,total,Over,Over,151.5,-110.0,BetRivers,0.0767,0.564,0.0106,100.0,1.06,Rice Owls,Temple Owls,L,-1.06,60.0,59.0,2026-12-31 07:06
+2026-12-30,401927751,spread,Home,Tulsa Golden Hurricane,-3.5,-101.0,LowVig.ag,0.1176,0.5616,0.0148,100.0,1.48,Tulsa Golden Hurricane,South Florida Bulls,L,-1.48,87.0,88.0,2026-12-31 07:06
+2026-12-31,401905212,spread,Home,Stony Brook Seawolves,-7.5,-101.0,LowVig.ag,0.0731,0.5392,0.0092,102.1332,0.92,Stony Brook Seawolves,Monmouth Hawks,L,-0.92,56.0,54.0,2027-01-01 06:47
+2026-12-31,401905214,total,Under,Under,148.5,-115.0,BetRivers,0.067,0.5707,0.0096,102.1332,0.96,Elon Phoenix,North Carolina A&T Aggies,W,0.8348,65.0,74.0,2027-01-01 06:47
+2026-12-31,401905604,total,Over,Over,138.5,-115.0,FanDuel,0.0907,0.5834,0.013,102.1332,1.3,Jacksonville State Gamecocks,Middle Tennessee Blue Raiders,L,-1.3,62.0,61.0,2027-01-01 06:47
+2026-12-31,401905605,spread,Home,Kennesaw State Owls,1.5,-113.0,DraftKings,0.0782,0.572,0.011,102.1332,1.1,Kennesaw State Owls,Western Kentucky Hilltoppers,L,-1.1,61.0,65.0,2027-01-01 06:47
+2026-12-31,401905606,total,Under,Under,144.5,-115.0,Bovada,0.1076,0.5924,0.0155,102.1332,1.55,Sam Houston Bearkats,Missouri State Bears,L,-1.55,70.0,76.0,2027-01-01 06:47
+2026-12-31,401911711,total,Over,Over,148.5,-115.0,FanDuel,0.0633,0.5687,0.0091,102.1332,0.91,Southern Indiana Screaming Eagles,Tennessee State Tigers,L,-0.91,67.0,80.0,2027-01-01 06:47
+2026-12-31,401911963,spread,Away,UL Monroe Warhawks,14.5,-121.0,BetRivers,0.0759,0.5891,0.0115,102.1332,1.15,Old Dominion Monarchs,UL Monroe Warhawks,W,0.9504,68.0,61.0,2027-01-01 06:47
+2026-12-31,401917387,total,Under,Under,165.5,-117.0,BetRivers,0.0814,0.583,0.0119,102.1332,1.19,Cal State Fullerton Titans,UC San Diego Tritons,L,-1.19,92.0,101.0,2027-01-01 06:47
+2026-12-31,401917389,spread,Away,UC Santa Barbara Gauchos,-8.0,-116.0,LowVig.ag,0.1012,0.5721,0.0147,102.1332,1.47,California Baptist Lancers,UC Santa Barbara Gauchos,L,-1.47,57.0,64.0,2027-01-01 06:47
+2026-12-31,401917391,total,Under,Under,168.0,-108.0,LowVig.ag,0.1216,0.5702,0.0164,102.1332,1.64,Sacramento State Hornets,Cal State Northridge Matadors,W,1.5185,66.0,81.0,2027-01-01 06:47
+2026-12-31,401917911,spread,Away,West Georgia Wolves,6.5,-101.0,LowVig.ag,0.0799,0.5426,0.0101,102.1332,1.01,Lipscomb Bisons,West Georgia Wolves,L,-1.01,83.0,74.0,2027-01-01 06:47
+2026-12-31,401917947,spread,Home,Central Arkansas Bears,-6.5,-113.0,BetRivers,0.0613,0.563,0.0087,102.1332,0.87,Central Arkansas Bears,Florida Gulf Coast Eagles,L,-0.87,64.0,67.0,2027-01-01 06:47
+2026-12-31,401917975,spread,Away,North Florida Ospreys,7.0,-109.0,LowVig.ag,0.0609,0.5321,0.0083,102.1332,0.83,Abilene Christian Wildcats,North Florida Ospreys,W,0.7615,69.0,76.0,2027-01-01 06:47
+2026-12-31,401920582,total,Over,Over,145.5,-108.0,LowVig.ag,0.061,0.5509,0.0082,102.1332,0.82,Creighton Bluejays,Marquette Golden Eagles,W,0.7593,91.0,81.0,2027-01-01 06:47
+2026-12-31,401920885,total,Over,Over,150.5,-113.0,LowVig.ag,0.1087,0.5882,0.0153,102.1332,1.53,UT Arlington Mavericks,Jacksonville Dolphins,L,-1.53,65.0,76.0,2027-01-01 06:47
+2026-12-31,401927752,total,Over,Over,150.5,-117.0,BetRivers,0.1201,0.6039,0.0176,102.1332,1.76,Florida Atlantic Owls,Charlotte 49ers,W,1.5043,82.0,77.0,2027-01-01 06:47
+2026-12-31,401927753,total,Under,Under,146.5,-105.0,Bovada,0.1153,0.5713,0.0151,102.1332,1.51,Wichita State Shockers,North Texas Mean Green,L,-1.51,80.0,78.0,2027-01-01 06:47
+2027-01-01,401920284,spread,Away,Canisius Golden Griffins,13.0,-101.0,LowVig.ag,0.1036,0.536,0.0131,95.102,1.31,Marist Red Foxes,Canisius Golden Griffins,L,-1.31,82.0,54.0,2027-01-02 06:49
+2027-01-01,401924031,spread,Home,Longwood Lancers,-2.5,-106.0,LowVig.ag,0.2312,0.6335,0.02,95.102,2.0,Longwood Lancers,Charleston Southern Buccaneers,L,-2.0,71.0,75.0,2027-01-02 06:49
+2027-01-01,401924033,spread,Home,Radford Highlanders,-1.0,-106.0,LowVig.ag,0.1107,0.5534,0.0147,95.102,1.47,Radford Highlanders,Presbyterian Blue Hose,W,1.3868,77.0,69.0,2027-01-02 06:49
+2027-01-01,401924034,spread,Away,UNC Asheville Bulldogs,1.5,-110.0,FanDuel,0.0716,0.5613,0.0098,95.102,0.98,South Carolina Upstate Spartans,UNC Asheville Bulldogs,L,-0.98,76.0,68.0,2027-01-02 06:49
+2027-01-01,401924034,total,Under,Under,144.5,-110.0,BetRivers,0.0697,0.5603,0.0096,95.102,0.96,South Carolina Upstate Spartans,UNC Asheville Bulldogs,W,0.8727,76.0,68.0,2027-01-02 06:49
+2027-01-01,401924849,total,Over,Over,152.5,-115.0,FanDuel,0.0998,0.5883,0.0143,95.102,1.43,Sacred Heart Pioneers,Niagara Purple Eagles,W,1.2435,89.0,72.0,2027-01-02 06:49
+2027-01-02,401902303,total,Over,Over,151.0,-108.0,LowVig.ag,0.2336,0.6272,0.0052,94.315,0.52,Arkansas Razorbacks,Missouri Tigers,,,,,
+2027-01-02,401902304,total,Over,Over,149.5,-110.0,MyBookie.ag,0.0908,0.5714,0.0032,94.315,0.32,LSU Tigers,South Carolina Gamecocks,,,,,
+2027-01-02,401902305,spread,Home,Mississippi State Bulldogs,1.5,-107.0,LowVig.ag,0.141,0.5898,0.0049,94.315,0.49,Mississippi State Bulldogs,Alabama Crimson Tide,,,,,
+2027-01-02,401902305,total,Under,Under,168.0,-108.0,LowVig.ag,0.0613,0.5399,0.0021,94.315,0.21,Mississippi State Bulldogs,Alabama Crimson Tide,,,,,
+2027-01-02,401902306,spread,Home,Oklahoma Sooners,1.5,-106.0,LowVig.ag,0.0695,0.5503,0.0024,94.315,0.24,Oklahoma Sooners,Kentucky Wildcats,,,,,
+2027-01-02,401902306,total,Over,Over,144.0,-110.0,MyBookie.ag,0.0758,0.5516,0.0027,94.315,0.27,Oklahoma Sooners,Kentucky Wildcats,,,,,
+2027-01-02,401902310,spread,Home,Texas Longhorns,-1.5,-105.0,FanDuel,0.1087,0.5679,0.0037,94.315,0.37,Texas Longhorns,Florida Gators,,,,,
+2027-01-02,401905218,total,Over,Over,135.0,-108.0,LowVig.ag,0.1197,0.5688,0.0042,94.315,0.42,Hampton Pirates,Drexel Dragons,,,,,
+2027-01-02,401905607,spread,Away,Delaware Blue Hens,10.5,-110.0,MyBookie.ag,0.113,0.583,0.004,94.315,0.4,Liberty Flames,Delaware Blue Hens,,,,,
+2027-01-02,401905607,total,Over,Over,142.5,-110.0,BetRivers,0.0756,0.5634,0.0027,94.315,0.27,Liberty Flames,Delaware Blue Hens,,,,,
+2027-01-02,401905608,total,Under,Under,164.0,-110.0,MyBookie.ag,0.1297,0.5804,0.0046,94.315,0.46,Sam Houston Bearkats,Florida International Panthers,,,,,
+2027-01-02,401911070,total,Under,Under,143.5,-110.0,BetMGM,0.0708,0.5609,0.0025,94.315,0.25,Kent State Golden Flashes,Buffalo Bulls,,,,,
+2027-01-02,401911072,total,Under,Under,149.5,-115.0,Bovada,0.0676,0.5711,0.0025,94.315,0.25,Akron Zips,Western Michigan Broncos,,,,,
+2027-01-02,401911073,spread,Home,Bowling Green Falcons,1.0,-115.0,Bovada,0.0924,0.5699,0.0034,94.315,0.34,Bowling Green Falcons,Ohio Bobcats,,,,,
+2027-01-02,401911073,total,Over,Over,160.5,-105.0,Bovada,0.0947,0.5607,0.0032,94.315,0.32,Bowling Green Falcons,Ohio Bobcats,,,,,
+2027-01-02,401911537,spread,Home,UTEP Miners,11.5,-109.0,LowVig.ag,0.1351,0.592,0.0048,94.315,0.48,UTEP Miners,New Mexico Lobos,,,,,
+2027-01-02,401911564,spread,Home,Lindenwood Lions,6.5,-110.0,FanDuel,0.1666,0.6111,0.0052,94.315,0.52,Lindenwood Lions,UT Martin Skyhawks,,,,,
+2027-01-02,401911689,total,Over,Over,130.5,-108.0,LowVig.ag,0.0902,0.566,0.0031,94.315,0.31,Western Illinois Leathernecks,SIU Edwardsville Cougars,,,,,
+2027-01-02,401911841,total,Under,Under,172.5,-110.0,FanDuel,0.0889,0.5704,0.0032,94.315,0.32,Furman Paladins,Tennessee Tech Golden Eagles,,,,,
+2027-01-02,401911842,spread,Away,Wofford Terriers,1.5,-120.0,DraftKings,0.0612,0.5788,0.0024,94.315,0.24,UNC Greensboro Spartans,Wofford Terriers,,,,,
+2027-01-02,401911965,total,Under,Under,146.5,-108.0,LowVig.ag,0.0772,0.5593,0.0027,94.315,0.27,Coastal Carolina Chanticleers,UL Monroe Warhawks,,,,,
+2027-01-02,401911967,total,Over,Over,131.5,-108.0,LowVig.ag,0.0665,0.5538,0.0023,94.315,0.23,Georgia State Panthers,Louisiana Ragin' Cajuns,,,,,
+2027-01-02,401911968,total,Over,Over,144.5,-110.0,Bovada,0.0905,0.5712,0.0032,94.315,0.32,James Madison Dukes,Troy Trojans,,,,,
+2027-01-02,401911969,total,Under,Under,171.0,-106.0,LowVig.ag,0.0631,0.5347,0.0022,94.315,0.22,Marshall Thundering Herd,Arkansas State Red Wolves,,,,,
+2027-01-02,401913271,total,Over,Over,130.5,-103.0,LowVig.ag,0.0726,0.5443,0.0024,94.315,0.24,Bryant Bulldogs,Maine Black Bears,,,,,
+2027-01-02,401913272,total,Over,Over,135.5,-112.0,FanDuel,0.1292,0.5966,0.0047,94.315,0.47,Binghamton Bearcats,Vermont Catamounts,,,,,
+2027-01-02,401913273,spread,Home,UMass Lowell River Hawks,-4.5,-113.0,DraftKings,0.0846,0.5754,0.0031,94.315,0.31,UMass Lowell River Hawks,New Hampshire Wildcats,,,,,
+2027-01-02,401913432,spread,Home,Idaho Vandals,-8.5,-105.0,BetRivers,0.0954,0.561,0.0032,94.315,0.32,Idaho Vandals,Southern Utah Thunderbirds,,,,,
+2027-01-02,401913433,spread,Away,Northern Arizona Lumberjacks,-1.0,-108.0,LowVig.ag,0.0866,0.5492,0.003,94.315,0.3,Idaho State Bengals,Northern Arizona Lumberjacks,,,,,
+2027-01-02,401917392,total,Under,Under,155.5,-110.0,DraftKings,0.0734,0.5623,0.0026,94.315,0.26,Sacramento State Hornets,Cal State Bakersfield Roadrunners,,,,,
+2027-01-02,401917393,spread,Away,Cal Poly Mustangs,-1.0,-106.0,LowVig.ag,0.1158,0.5564,0.004,94.315,0.4,California Baptist Lancers,Cal Poly Mustangs,,,,,
+2027-01-02,401917393,total,Over,Over,154.0,-110.0,Bovada,0.0868,0.5578,0.0031,94.315,0.31,California Baptist Lancers,Cal Poly Mustangs,,,,,
+2027-01-02,401917394,total,Under,Under,160.5,-108.0,DraftKings,0.0799,0.5607,0.0028,94.315,0.28,Cal State Fullerton Titans,UC Irvine Anteaters,,,,,
+2027-01-02,401917395,spread,Away,UC Santa Barbara Gauchos,-7.5,-106.0,LowVig.ag,0.0931,0.5625,0.0032,94.315,0.32,UC Riverside Highlanders,UC Santa Barbara Gauchos,,,,,
+2027-01-02,401917395,total,Under,Under,142.5,-115.0,Bovada,0.0633,0.5687,0.0024,94.315,0.24,UC Riverside Highlanders,UC Santa Barbara Gauchos,,,,,
+2027-01-02,401917397,spread,Home,Utah Valley Wolverines,-2.5,-106.0,LowVig.ag,0.1195,0.5761,0.0041,94.315,0.41,Utah Valley Wolverines,Cal State Northridge Matadors,,,,,
+2027-01-02,401917595,spread,Away,San Diego Toreros,13.5,-106.0,LowVig.ag,0.102,0.567,0.0035,94.315,0.35,Saint Mary's Gaels,San Diego Toreros,,,,,
+2027-01-02,401917961,total,Under,Under,147.5,-110.0,BetMGM,0.0998,0.5761,0.0035,94.315,0.35,West Florida Argonauts,Austin Peay Governors,,,,,
+2027-01-02,401917976,total,Over,Over,142.5,-106.0,FanDuel,0.116,0.5742,0.004,94.315,0.4,Abilene Christian Wildcats,Jacksonville Dolphins,,,,,
+2027-01-02,401918104,total,Over,Over,138.5,-108.0,LowVig.ag,0.0807,0.5612,0.0028,94.315,0.28,NC State Wolfpack,Clemson Tigers,,,,,
+2027-01-02,401918105,total,Over,Over,147.5,-108.0,LowVig.ag,0.1045,0.5735,0.0037,94.315,0.37,Syracuse Orange,Georgia Tech Yellow Jackets,,,,,
+2027-01-02,401918106,spread,Home,Wake Forest Demon Deacons,-1.0,-111.0,LowVig.ag,0.0642,0.5502,0.0023,94.315,0.23,Wake Forest Demon Deacons,Virginia Tech Hokies,,,,,
+2027-01-02,401918107,spread,Home,Boston College Eagles,1.5,-122.0,FanDuel,0.1041,0.6068,0.0041,94.315,0.41,Boston College Eagles,North Carolina Tar Heels,,,,,
+2027-01-02,401919835,spread,Home,New Haven Chargers,4.5,-109.0,DraftKings,0.0842,0.5654,0.003,94.315,0.3,New Haven Chargers,Mercyhurst Lakers,,,,,
+2027-01-02,401919835,total,Over,Over,127.5,-103.0,LowVig.ag,0.1294,0.5731,0.0043,94.315,0.43,New Haven Chargers,Mercyhurst Lakers,,,,,
+2027-01-02,401919856,spread,Home,Stonehill Skyhawks,-1.5,-106.0,LowVig.ag,0.1034,0.5678,0.0035,94.315,0.35,Stonehill Skyhawks,Wagner Seahawks,,,,,
+2027-01-02,401919856,total,Under,Under,127.5,-103.0,LowVig.ag,0.0643,0.54,0.0021,94.315,0.21,Stonehill Skyhawks,Wagner Seahawks,,,,,
+2027-01-02,401920715,total,Under,Under,162.0,-108.0,LowVig.ag,0.0847,0.5496,0.003,94.315,0.3,Lipscomb Bisons,North Alabama Lions,,,,,
+2027-01-02,401920781,spread,Away,Colgate Raiders,-3.5,-115.0,DraftKings,0.0652,0.5698,0.0024,94.315,0.24,Lafayette Leopards,Colgate Raiders,,,,,
+2027-01-02,401920988,total,Under,Under,148.0,-108.0,LowVig.ag,0.0637,0.5396,0.0022,94.315,0.22,East Texas A&M Lions,Nicholls Colonels,,,,,
+2027-01-02,401921292,spread,Away,Holy Cross Crusaders,15.5,-101.0,LowVig.ag,0.0731,0.5392,0.0024,94.315,0.24,American University Eagles,Holy Cross Crusaders,,,,,
+2027-01-02,401921836,total,Under,Under,167.0,-106.0,LowVig.ag,0.0977,0.5545,0.0033,94.315,0.33,Wisconsin Badgers,Illinois Fighting Illini,,,,,
+2027-01-02,401921894,total,Over,Over,146.5,-113.0,DraftKings,0.0877,0.577,0.0032,94.315,0.32,Maryland Terrapins,UCLA Bruins,,,,,
+2027-01-02,401921895,total,Under,Under,161.5,-110.0,FanDuel,0.1596,0.6074,0.0052,94.315,0.52,Michigan Wolverines,Washington Huskies,,,,,
+2027-01-02,401921897,spread,Away,Oregon Ducks,-1.5,-115.0,BetMGM,0.169,0.6253,0.0052,94.315,0.52,Penn State Nittany Lions,Oregon Ducks,,,,,
+2027-01-02,401922246,spread,Home,Stetson Hatters,-1.5,-101.0,LowVig.ag,0.1109,0.5582,0.0036,94.315,0.36,Stetson Hatters,UT Arlington Mavericks,,,,,
+2027-01-02,401922246,total,Over,Over,155.0,-108.0,LowVig.ag,0.0615,0.5396,0.0021,94.315,0.21,Stetson Hatters,UT Arlington Mavericks,,,,,
+2027-01-02,401922530,total,Under,Under,156.5,-105.0,FanDuel,0.1273,0.5774,0.0043,94.315,0.43,Valparaiso Beacons,Southern Illinois Salukis,,,,,
+2027-01-02,401922771,spread,Away,Colorado Buffaloes,13.0,-111.0,LowVig.ag,0.0669,0.5424,0.0024,94.315,0.24,Oklahoma State Cowboys,Colorado Buffaloes,,,,,
+2027-01-02,401922773,total,Over,Over,142.5,-110.0,Bovada,0.0831,0.5673,0.003,94.315,0.3,Houston Cougars,TCU Horned Frogs,,,,,
+2027-01-02,401922774,total,Over,Over,137.5,-110.0,FanDuel,0.0712,0.5611,0.0025,94.315,0.25,Cincinnati Bearcats,Texas Tech Red Raiders,,,,,
+2027-01-02,401922775,total,Over,Over,148.5,-110.0,FanDuel,0.0867,0.5692,0.0031,94.315,0.31,UCF Knights,Utah Utes,,,,,
+2027-01-02,401924917,spread,Away,North Dakota Fighting Hawks,17.5,-125.0,BetRivers,0.1241,0.6245,0.005,94.315,0.5,UNLV Rebels,North Dakota Fighting Hawks,,,,,
+2027-01-02,401924959,total,Over,Over,139.5,-109.0,BetRivers,0.1053,0.5764,0.0037,94.315,0.37,Houston Christian Huskies,Incarnate Word Cardinals,,,,,
+2027-01-02,401925636,total,Over,Over,133.5,-110.0,BetRivers,0.163,0.6092,0.0052,94.315,0.52,Coppin State Eagles,Delaware State Hornets,,,,,
+2027-01-02,401925645,spread,Home,Alabama A&M Bulldogs,-12.5,-106.0,LowVig.ag,0.129,0.5809,0.0044,94.315,0.44,Alabama A&M Bulldogs,Arkansas-Pine Bluff Golden Lions,,,,,
+2027-01-02,401925668,total,Over,Over,134.5,-110.0,FanDuel,0.0853,0.5685,0.003,94.315,0.3,Alabama State Hornets,Mississippi Valley State Delta Devils,,,,,
+2027-01-02,401925904,spread,Away,North Carolina Central Eagles,8.0,-106.0,LowVig.ag,0.1252,0.5602,0.0043,94.315,0.43,Norfolk State Spartans,North Carolina Central Eagles,,,,,
+2027-01-02,401926122,spread,Home,Prairie View A&M Panthers,4.0,-111.0,LowVig.ag,0.1238,0.5754,0.0044,94.315,0.44,Prairie View A&M Panthers,Grambling Tigers,,,,,
+2027-01-02,401927217,total,Over,Over,143.5,-115.0,Bovada,0.0651,0.5697,0.0024,94.315,0.24,VCU Rams,Duquesne Dukes,,,,,
+2027-01-02,401927218,spread,Home,La Salle Explorers,4.5,-110.0,FanDuel,0.0648,0.5577,0.0023,94.315,0.23,La Salle Explorers,Fordham Rams,,,,,
+2027-01-02,401927220,total,Over,Over,147.5,-110.0,FanDuel,0.072,0.5615,0.0026,94.315,0.26,Richmond Spiders,Loyola Chicago Ramblers,,,,,
+2027-01-02,401927221,spread,Home,George Washington Revolutionaries,-8.0,-106.0,LowVig.ag,0.078,0.5324,0.0027,94.315,0.27,George Washington Revolutionaries,Saint Joseph's Hawks,,,,,
+2027-01-02,401927637,spread,Away,East Carolina Pirates,7.0,-106.0,LowVig.ag,0.1002,0.5468,0.0034,94.315,0.34,UAB Blazers,East Carolina Pirates,,,,,
+2027-01-02,401928364,spread,Away,Southern Jaguars,3.5,-106.0,LowVig.ag,0.08,0.5557,0.0027,94.315,0.27,Texas Southern Tigers,Southern Jaguars,,,,,
